@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watch the same participants move into experimental conditions. Explore chance imbalance, sample size, and the number of conditions.">
+  <meta name="theme-color" content="#73000a"><title>Assignment Lab · Jacob Long</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="styles.css?v=20261006-1">
+  <script type="module" src="app.mjs?v=20261006-1"></script>
+</head>
+<body>
+  <a class="skip" href="#lab">Skip to the lab</a>
+  <header class="site-header"><a class="wordmark" href="https://jacob-long.com/">Jacob Long <span>/ Research methods</span></a><div class="header-actions"><a href="https://jacob-long.com/demos/sampling/" target="_blank" rel="noopener">Sampling Lab<span class="sr-only"> (opens a new tab)</span></a><button id="classroom" class="text-button" aria-pressed="false">Classroom view</button></div></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">Participants → random assignment → conditions</p><h1>Assignment Lab<span>.</span></h1></div><p>How similar are the groups<br>before anyone sees a message?</p></section>
+    <div class="lab-layout" id="lab">
+      <aside class="controls" aria-label="Experiment settings">
+        <h2>Set up the experiment</h2>
+        <label for="total">Total participants</label><select id="total"><option>40</option><option>80</option><option>120</option><option>200</option><option>400</option><option>800</option><option>1600</option><option>3200</option></select>
+        <label for="conditions">Experimental conditions</label><select id="conditions"><option value="2">2 conditions</option><option value="4">4 conditions</option><option value="8">8 conditions</option></select>
+        <div class="allocation"><strong id="per-condition">20</strong><span>participants per condition</span><p id="division">40 ÷ 2 = 20</p></div>
+        <button id="assign" class="primary">Assign participants</button>
+        <p class="help">Same people. New random allocation.</p>
+        <div class="repeat-controls"><h3>Repeat the assignment</h3><div class="button-pair"><button id="repeat10" disabled>10 times</button><button id="repeat50" disabled>50 times</button></div><button id="stop" hidden>Stop after this assignment</button>
+          <label for="pace">Animation</label><select id="pace"><option value="quick">Quick</option><option value="slow">Slow walkthrough</option><option value="instant">Instant</option></select>
+        </div>
+        <p class="help principle">Equal headcounts are built in.<br>Trait balance is left to chance.</p>
+        <button id="reset" class="text-button reset">Start over</button>
+      </aside>
+      <section class="workspace" aria-label="Assignment and group comparisons">
+        <div class="trait-controls"><div><label for="trait">Inspect a trait</label><select id="trait"><option value="year">Class year</option><option value="minutes">Daily social-media use</option><option value="trust">Initial trust in AI writing</option></select></div><div id="category-field"><label for="category">Compare the percentage of</label><select id="category"><option value="0">First-year students</option><option value="1">Sophomores</option><option value="2">Juniors</option><option value="3">Seniors</option></select></div><p id="trait-note">Changing the trait keeps the assignment.</p></div>
+        <p id="status" class="status" role="status" aria-live="polite">These 40 participants have been recruited. Now assign them to two conditions.</p>
+        <section id="board" class="board" aria-labelledby="cohort-title">
+          <div class="cohort"><div class="cohort-heading"><div><p class="eyebrow" id="cohort-context">Before assignment</p><h2 id="cohort-title">40 recruited participants</h2></div><div class="cohort-stat"><strong id="cohort-value"></strong><span id="cohort-label"></span></div></div>
+            <div id="legend" class="legend" aria-label="Dot colors"></div><canvas id="pool" class="pool" role="img" aria-label="Recruited participants, one dot per person"></canvas></div>
+          <div class="assignment-bridge"><span aria-hidden="true">↓</span><span id="bridge-label">Random assignment to equal-sized groups</span></div>
+          <div id="groups" class="groups"></div>
+          <canvas id="motion" class="motion" aria-hidden="true"></canvas>
+          <div class="board-footer"><span id="assignment-label">No assignment yet</span><span>Traits measured before treatment</span></div>
+        </section>
+        <section class="repeated" aria-labelledby="repeated-title"><div class="section-heading"><div><p class="eyebrow">Repeated allocations of the same participants</p><h2 id="repeated-title">How much do A and B differ?</h2></div><button id="clear" class="text-button" disabled>Clear comparisons</button></div>
+          <p id="plot-explanation" class="plot-explanation">One dot = one assignment’s A − B difference. Zero means the two groups match on this summary.</p>
+          <div id="histories"><p class="empty">Assign the participants to add your first comparison.</p></div>
+          <p class="history-footnote">All conditions appear above; the plotted comparison always uses A and B. Keeps the latest 4 setups and 200 assignments per setup.</p>
+        </section>
+        <details id="participant-details"><summary>Inspect the participants and their assigned conditions</summary><p class="help" id="record-note"></p><div class="table-scroll"><table><thead><tr><th>ID</th><th>Class year</th><th>Min/day</th><th>AI trust</th><th>Condition</th></tr></thead><tbody id="records"></tbody></table></div></details>
+      </section>
+    </div>
+    <details class="assumptions"><summary>How this demonstration works</summary>
+      <p>All participants and traits are fictional, not data about USC students. The scenario is an experiment comparing message versions. Trust in AI writing is a hypothetical 0–10 rating; social-media use is measured in minutes per day.</p>
+      <p>Recruitment is already complete. Reassigning shuffles the same people into equally sized groups without using any of their traits. Every person enters exactly one condition. Group headcounts are fixed by design; equal traits are not guaranteed. The simulation does not search for, reject, or repair an imbalanced assignment.</p>
+      <p>Increasing the total adds fictional participants to the existing roster; decreasing it uses the beginning of that roster. Each sample size has a stable recruited cohort. Changing the number of conditions keeps the cohort unchanged. Switching traits or inspecting a saved assignment does not generate new people or consume randomness.</p>
+      <p>The sample averages and percentages refer to these recruited participants, not a target population. Random assignment does not fix unrepresentative recruitment. It balances traits in expectation, including traits a researcher has not measured; a particular assignment can still differ by chance.</p>
+      <p>Each lower-plot dot summarizes a complete assignment. It is the mean in A minus the mean in B, or the percentage in A minus the percentage in B. Every row uses the same horizontal scale. The average absolute gap ignores the direction of the difference. These are pre-treatment differences, not treatment effects or significance tests. Click a dot or use Inspect assignment to restore the actual people behind it.</p>
+      <p>Repeated assignments are alternative ways the same experiment could have been allocated, not repeated treatments administered to participants. In an actual study, researchers should not keep reassigning until they like the result. More conditions reduce the number in each condition at a fixed total; sample-size planning also depends on the particular comparisons, outcome variability, and effects of interest.</p>
+      <p>The fictional roster is reproducible; the assignment random-number stream starts with a fresh seed on every page load. Resetting the display does not rewind that stream. No responses or participant data are sent anywhere by this lab.</p>
+    </details>
+    <footer><span>Assignment Lab · Jacob Long</span><span>Fictional data · Runs in your browser</span></footer>
+  </main>
+  <noscript><p>This demonstration requires JavaScript.</p></noscript>
+</body>
+</html>
