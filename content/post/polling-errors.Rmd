@@ -40,11 +40,7 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warn = FALSE)
 ```
 
 {{% callout note %}}
-This post is from 2022, before the midterm elections. I 
-have [an updated post](/post/polling-errors-map-24) that incorporates the 2022
-midterms, uses slightly better models, and has generally better fine-tuning. 
-I'd recommend checking that out if you're interested in the subject matter on
-this page.
+This post is from 2022, before the midterm elections. [The latest update](/post/polling-errors-map-2024-results/) includes results through the 2024 elections and updated interactive maps. The [previous update](/post/polling-errors-map-24) covers results through 2022.
 {{% /callout %}}
 
 If you follow US politics at all, you've probably heard a few things about 

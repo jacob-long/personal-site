@@ -40,6 +40,8 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warn = FALSE)
 ```
 
 {{% callout note %}}
+**New update:** [The latest post](/post/polling-errors-map-2024-results/) adds the 2024 election results and updated interactive maps.
+
 This is an updated version of [a post](/post/polling-errors-map) I wrote in 2022,
 just before those midterms. I've updated the data and the maps to reflect the 
 outcomes of 2022 elections. There's some minor tweaks to the underlying models,

@@ -1,2 +1,9 @@
 [context.production.environment]
   HUGO_VERSION = "0.97.0"
+
+# Allow the public map to be embedded in posts on this same site. In modern
+# browsers this scoped CSP takes precedence over the theme's global X-Frame-Options.
+[[headers]]
+  for = "/data/polling-errors-2024/explorer*"
+  [headers.values]
+    Content-Security-Policy = "frame-ancestors 'self'"

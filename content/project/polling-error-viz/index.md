@@ -1,10 +1,10 @@
 ---
 custom_icon: fas fa-chart-line
-external_link: https://jacob-long.com/post/polling-errors-map
+external_link: https://jacob-long.com/post/polling-errors-map-2024-results/
 math: false
 photoswipe: false
 slug: polling-error-proj
-summary: This is an interactive data visualization created to look at geographic variation in polling error for recent US elections.
+summary: Interactive maps of polling error and partisan bias across US states, covering the 2016 through 2024 elections.
 tableofcontents: false
 tags:
 - R

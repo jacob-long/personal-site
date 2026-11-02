@@ -1,0 +1,14 @@
+year,records,states_1,states_3,states_5,source
+2016,1506,50,50,49,Old 538: all included dates
+2018,777,47,39,37,Old 538: all included dates
+2020,1502,50,48,43,Old 538: all included dates
+2022,887,39,32,29,Old 538: all included dates
+2016,846,50,50,45,Old 538: last 21 days
+2018,390,42,31,21,Old 538: last 21 days
+2020,808,50,41,33,Old 538: last 21 days
+2022,459,37,26,23,Old 538: last 21 days
+2016,755,50,45,37,Silver Bulletin: last 21 days
+2018,394,42,30,22,Silver Bulletin: last 21 days
+2020,833,50,41,33,Silver Bulletin: last 21 days
+2022,465,37,26,23,Silver Bulletin: last 21 days
+2024,561,37,26,23,Silver Bulletin: last 21 days

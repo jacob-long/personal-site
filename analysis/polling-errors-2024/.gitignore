@@ -1,0 +1,5 @@
+*.rds
+*.log
+parameter-diagnostics.csv
+source/rawpolls-2025.csv
+cache/
