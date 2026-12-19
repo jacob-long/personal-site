@@ -63,7 +63,7 @@ url_source = ""
 #   Uncomment line below to enable. For multiple links, use the form `[{...}, {...}, {...}]`.
 # url_custom = [{name = "Custom Link", url = "http://example.org"}]
 
-# Digital Object Identifier (DOI)
+# This DOI also supplies the Altmetric badge. Set altmetric only to override it.
 doi = ""
 
 # Featured image

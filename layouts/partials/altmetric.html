@@ -1,0 +1,6 @@
+{{- /* Older entries store a separate badge DOI; new ones only need doi. */ -}}
+{{- with or .page.Params.altmetric .page.Params.doi }}
+  <script src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js" defer></script>
+  <span class="altmetric-embed {{ $.style }}" data-doi="{{ . }}" data-hide-no-mentions="true"
+        data-badge-popover="bottom"{{ if eq $.style "full-page" }} data-badge-type="donut"{{ end }}></span>
+{{- end -}}

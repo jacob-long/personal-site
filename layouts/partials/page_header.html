@@ -59,7 +59,7 @@
 {{end}}
 
 <div class="article-container pt-3">
-  <h1>{{ $title }}</h1> 
+  <h1>{{ $title }}{{ partial "altmetric" (dict "page" $page "style" "full-page") }}</h1>
 
   {{ with $page.Params.subtitle }}
   <p class="page-subtitle">{{ . | markdownify | emojify }}</p>
@@ -85,10 +85,7 @@
     {{ $ctnr = "universal-wrapper" }}
   {{end}}
 <div class="{{$ctnr}} pt-3">
-  <h1>{{ $title }} {{ if .Params.altmetric}} 
-    <script type="text/javascript" src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
-    <div class="altmetric-embed full-page" data-badge-type='donut' data-badge-popover='bottom' data-hide-no-mentions="true" data-doi="{{$.Params.altmetric}}"></div>
-  {{ end }}</h1>
+  <h1>{{ $title }}{{ partial "altmetric" (dict "page" $page "style" "full-page") }}</h1>
 
   {{ with $page.Params.subtitle }}
   <p class="page-subtitle">{{ . | markdownify | emojify }}</p>

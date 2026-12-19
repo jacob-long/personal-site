@@ -9,15 +9,12 @@ authors:
 - Ali Zain
 - Colin Piacentine
 date: "2023-01-30"
+doi: "10.1177/09636625221146269"
 header:
   caption: ""
 highlight: false
 image_preview: ""
 links:
-- icon: external-link-alt
-  icon_pack: fas
-  name: Publisher Link
-  url: https://doi.org/10.1177/09636625221146269
 - icon: file-pdf
   icon_pack: far
   name: Post-Print

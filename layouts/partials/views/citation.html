@@ -17,10 +17,7 @@
   {{ else if $item.Params.publication }}
     {{- $item.Params.publication | markdownify -}}.
   {{ end }}
-  {{ if $item.Params.altmetric}} 
-    <script type="text/javascript" src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
-    <div class="altmetric-embed inline" data-badge-popover='bottom' data-hide-no-mentions="true" data-doi="{{$item.Params.altmetric}}"></div>
-  {{ end}}
+  {{ partial "altmetric" (dict "page" $item "style" "inline") }}
   <p>{{ partial "page_links" (dict "page" $item "is_list" 1) }}</p> 
 
   {{/* MLA Style */}}
