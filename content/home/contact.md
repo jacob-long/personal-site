@@ -29,6 +29,10 @@ content:
       icon_pack: fab
       name: jacobandrewlong
       link: 'https://twitter.com/jacobandrewlong'
+    - icon: bluesky
+      icon_pack: fab
+      name: 'Bluesky: @jacob-long.com'
+      link: 'https://bsky.app/profile/jacob-long.com'
 
 design:
   columns: '2'

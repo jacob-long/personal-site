@@ -68,6 +68,31 @@ ul.network-icon {
 	margin-top: 10px !important;
 }
 
+#profile .network-icon {
+	// Scale the eight icons to the profile column, which narrows on desktop.
+	display: flex;
+	container-type: inline-size;
+	column-gap: 2%;
+
+	li { margin-right: 0; }
+	i {
+		font-size: 1.75rem;
+		font-size: unquote("min(2rem, 10.5cqi)");
+	}
+}
+
+// The bundled Font Awesome release predates the Bluesky logo.
+.fa-bluesky::before {
+	content: "";
+	display: inline-block;
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.125em;
+	background-color: currentColor;
+	-webkit-mask: url("/img/bluesky.svg") center / contain no-repeat;
+	mask: url("/img/bluesky.svg") center / contain no-repeat;
+}
+
 /* Make mini buttons more legible and spaced right */
 
 .btn.btn-sm {

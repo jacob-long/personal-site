@@ -26,6 +26,7 @@ highlight_name: true
 
 interests:
 - Political communication
+- Communication technology
 - Social identity
 - Data science
 - Longitudinal data
@@ -43,6 +44,10 @@ social:
   icon_pack: fab
   label: Twitter
   link: //twitter.com/jacobandrewlong
+- icon: bluesky
+  icon_pack: fab
+  label: Bluesky
+  link: https://bsky.app/profile/jacob-long.com
 - icon: google-scholar
   icon_pack: ai
   label: Google Scholar
